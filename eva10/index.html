@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Єві 10! Запрошення на вечірку</title>
+<meta name="description" content="Єві 10! Запрошення на вечірку 02.01 у ресторані «Оазис». Свято від ТОШО івент.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Єві 10! Запрошення на вечірку">
+<meta property="og:description" content="02.01 · ресторан «Оазис» · Свято від ТОШО івент">
+<meta property="og:image" content="https://tosho-event.github.io/eva10/img/og.jpg">
+<meta property="og:url" content="https://tosho-event.github.io/eva10/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tosho-event.github.io/eva10/img/og.jpg">
+<link rel="icon" href="img/logo.svg">
+<meta name="theme-color" content="#1E1F22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/eva.webp">
+<link rel="preload" as="image" href="img/balloon-1.webp">
+<link rel="preload" as="image" href="img/balloon-0.webp">
+<style>
+:root{--bg:#1E1F22;--y:#FFD60A;--b:#3D5AFE;--card:#161616;--line:#3A3B40;--mut:#CFCFCF;--a:1}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+img{display:block}
+a{color:var(--y)}
+.page{max-width:480px;margin:0 auto;position:relative;overflow-x:clip}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:2px;font-size:12px;color:var(--y);margin:0}
+.h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:28px;line-height:1.15;margin:0}
+section{position:relative}
+
+/* HERO */
+.hero{position:relative;width:100%;aspect-ratio:390/790;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:390px;height:790px;transform-origin:0 0;transform:scale(var(--k,1))}
+.layer{position:absolute;will-change:transform}
+.enter{opacity:0}
+.ready .enter{animation:in .75s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:var(--d,0s)}
+.ready .enter.up{animation-name:up;animation-duration:1.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(36px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(240px)}to{opacity:1;transform:none}}
+.idle{will-change:transform}
+.flo{animation:flo 4s ease-in-out infinite}.flo2{animation:flo 4s ease-in-out -2s infinite}
+.swL{animation:sway 4s ease-in-out infinite}.swR{animation:sway 4s ease-in-out -2s infinite}
+.evaI{animation:evaK 4s ease-in-out infinite;transform-origin:50% 100%}
+.beat{animation:beat 1s ease-in-out infinite;transform-origin:50% 100%}
+.twk{animation:twk 2s ease-in-out infinite}
+@keyframes flo{0%,100%{transform:translateY(0) rotate(calc(var(--a)*-2deg))}50%{transform:translateY(calc(var(--a)*-10px)) rotate(calc(var(--a)*2deg))}}
+@keyframes sway{0%,100%{transform:rotate(calc(var(--a)*-3deg))}50%{transform:rotate(calc(var(--a)*3deg))}}
+@keyframes evaK{0%,100%{transform:rotate(calc(var(--a)*-1deg))}50%{transform:rotate(calc(var(--a)*1deg))}}
+@keyframes beat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes twk{0%,100%{transform:scale(.7) rotate(0);opacity:.75}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+.hero.calm{--a:.5}
+.hero.off .idle{animation-play-state:paused}
+
+/* BAND */
+.band{position:relative;z-index:6;margin:-40px -60px 22px;background:var(--y);color:#0A0A0A;transform:rotate(-4deg) translateX(-110%);padding:14px 0;white-space:nowrap;font-family:Unbounded,sans-serif;font-weight:900;font-size:20px;letter-spacing:1px;overflow:hidden}
+.ready .band{animation:bandIn .8s cubic-bezier(.2,.8,.2,1) 2s both}
+@keyframes bandIn{from{transform:rotate(-4deg) translateX(-110%)}to{transform:rotate(-4deg)}}
+.mq{display:inline-flex;animation:mq 20s linear infinite}
+.mq span{padding-right:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.band.blue{background:var(--b);color:#fff;transform:rotate(3deg);font-weight:700;font-size:17px;padding:12px 0;margin:0 -60px 50px;text-align:center}
+.hint{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:52px}
+.hint b{font-size:12px;letter-spacing:2px;color:#B0B0B0}
+.dot{border-radius:50%;background:var(--y);animation:dt 1.2s infinite}
+@keyframes dt{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+/* REVEALS */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.on{opacity:1;transform:none}
+.ticket.rv{transform:perspective(900px) rotateX(38deg) translateY(50px);transform-origin:50% 0}
+.ticket.rv.on{transform:none}
+.stamp{transform:scale(2.4) rotate(-14deg);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.5,1) .35s,opacity .2s .35s}
+.on .stamp{transform:none;opacity:1}
+.pop{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i)*90ms + .2s)}
+.on .pop{transform:none}
+.step{opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*120ms + .1s)}
+.on .step{opacity:1;transform:none}
+.peek{position:absolute;z-index:3;pointer-events:none;will-change:transform}
+
+/* TICKET etc */
+.ticket{background:#fff;color:#0A0A0A;border-radius:24px;overflow:hidden}
+.lbl{margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:#555;letter-spacing:1px}
+.val{margin:4px 0 0;font-weight:600;font-size:20px}
+.notch{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal span{font-size:18px;line-height:44px}
+.cal .wd{font-size:12px;line-height:1;color:#B0B0B0}
+.card{background:var(--card);border:1px solid #2A2A2A;border-radius:24px;padding:28px 22px;display:flex;flex-direction:column;gap:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px}
+.sw i{width:56px;height:56px;border-radius:50%;display:block}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.cd div{background:#0A0A0A;border-radius:14px;padding:12px 0}
+.cd b{display:block;font-family:'JetBrains Mono',monospace;font-size:30px;color:var(--y)}
+.cd small{display:block;margin-top:4px;font-size:11px;color:#D0D0D0}
+
+/* RSVP */
+.field{display:flex;flex-direction:column;gap:6px;text-align:left}
+.field label{font-size:13px;color:#B0B0B0}
+.field input{height:50px;border-radius:14px;border:1px solid #44464C;background:#26272B;color:#fff;font:inherit;font-size:16px;padding:0 16px}
+.field input:focus{outline:2px solid var(--y);outline-offset:1px}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ans button{height:56px;border-radius:99px;font:600 16px Onest,sans-serif;cursor:pointer;background:transparent;color:#fff}
+.ans .yes{border:2px solid var(--y)}.ans .no{border:2px solid #555}
+.ans .yes[aria-pressed=true]{background:var(--y);color:#0A0A0A}
+.ans .no[aria-pressed=true]{background:#555}
+.msg{margin:0;font-size:16px;min-height:24px}
+
+/* PHONE 3D */
+.phwrap{perspective:1000px;padding:20px 0 40px;display:flex;justify-content:center;position:relative}
+.phone{position:relative;width:250px;height:522px;transform-style:preserve-3d;transform:rotateY(var(--ry,-24deg)) rotateX(var(--rx,8deg));will-change:transform;display:block;text-decoration:none}
+.slab{position:absolute;inset:0;border-radius:38px;background:linear-gradient(145deg,#E6E8EC 0%,#A3A6AC 38%,#DCDEE2 62%,#8F9298 100%)}
+.face{position:absolute;inset:0;border-radius:38px;background:linear-gradient(145deg,#EEF0F3 0%,#A9ACB2 40%,#E0E2E6 64%,#92959B 100%);transform:translateZ(5px)}
+.screen{position:absolute;inset:3px;border-radius:35px;background:#000;border:4px solid #000;overflow:hidden}
+.isl{position:absolute;top:9px;left:50%;margin-left:-27px;width:54px;height:17px;border-radius:99px;background:#000;box-shadow:inset 0 0 0 1px #111214;z-index:3}
+.igh{position:absolute;top:0;left:0;right:0;height:58px;background:#000;z-index:2;display:flex;align-items:flex-end;gap:8px;padding:0 12px 9px;color:#fff;font-weight:700;font-size:14px}
+.feed{position:absolute;top:58px;left:0;right:0;bottom:0;overflow:hidden;background:#000}
+.feed img{width:236px;height:539px;transform:translateY(var(--fy,0px));will-change:transform}
+.glare{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 45%)}
+.sbtn{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#8E9197,#D9DBDF,#8E9197);transform:translateZ(1px)}
+.phshadow{position:absolute;bottom:14px;left:50%;width:220px;height:40px;margin-left:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));transform:translateX(var(--sx,0px));filter:blur(4px)}
+
+/* MUSIC + CONFETTI */
+.music{position:fixed;right:max(16px,calc(50vw - 240px + 16px));bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:52px;height:52px;border-radius:50%;border:0;background:var(--y);color:#0A0A0A;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.45);cursor:pointer}
+.music .eq{display:none;gap:3px;align-items:flex-end;height:18px}
+.music .eq i{width:3px;background:#0A0A0A;border-radius:2px;animation:eq .8s ease-in-out infinite}
+.music .eq i:nth-child(2){animation-delay:-.3s}.music .eq i:nth-child(3){animation-delay:-.55s}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+.music{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}.music.hid{transform:translateY(90px);opacity:0}
+.music.on .eq{display:flex}.music.on .ic{display:none}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .enter,.rv,.step{opacity:1!important;transform:none!important}
+  .stamp,.pop{opacity:1!important;transform:none!important}
+  .band{transform:rotate(-4deg)!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero" id="hero" aria-label="Єва серед кульок 10">
+<div class="stage" id="stage">
+  <img class="layer enter" src="img/logo.svg" alt="ТОШО івент" style="left:20px;top:20px;width:132px;height:32px;z-index:6;--d:.2s" data-depth="0">
+  <div class="layer" data-depth="0.38" style="left:29px;top:122px"><div class="enter up" style="--d:0s"><div class="idle flo" style="transform-origin:50% 100%"><img src="img/balloon-1.webp" alt="" width="154" height="390"></div></div></div>
+  <div class="layer" data-depth="0.32" style="left:137px;top:150px"><div class="enter up" style="--d:.15s"><div class="idle flo2" style="transform-origin:50% 100%"><img src="img/balloon-0.webp" alt="" width="225" height="390"></div></div></div>
+  <div class="layer" data-depth="0.14" style="left:24px;top:302px;z-index:2"><div class="enter" style="--d:.5s"><div class="idle evaI" style="position:relative">
+    <img src="img/eva.webp" alt="Єва" width="302" height="524">
+    <img src="img/hat.webp" alt="" width="60" height="97" style="position:absolute;left:115px;top:-44px;transform:rotate(-14deg)">
+  </div></div></div>
+  <div class="layer" data-depth="-0.12" style="left:286px;top:14px;z-index:3"><div class="enter" style="--d:1s"><div class="idle swR" style="transform-origin:50% 100%"><img src="img/cat.webp" alt="" width="88" height="141"></div></div></div>
+  <div class="layer" data-depth="-0.16" style="left:-16px;top:440px;z-index:4"><div class="enter" style="--d:1.3s"><div class="idle swL" style="transform-origin:0% 80%"><img src="img/glass.webp" alt="" width="150" height="132" style="transform:scaleX(-1)"></div></div></div>
+  <div class="layer" data-depth="-0.2" style="left:226px;top:560px;z-index:5"><div class="enter" style="--d:1.45s"><div class="idle beat"><img src="img/djcat.webp" alt="" width="170" height="131"></div></div></div>
+  <div class="layer" data-depth="-0.24" style="left:-10px;top:612px;z-index:5"><div class="enter" style="--d:1.6s"><div class="idle swL" style="transform-origin:50% 100%"><img src="img/cake.webp" alt="" width="172" height="176"></div></div></div>
+</div>
+</header>
+
+<div class="band" aria-label="Мені десять! Кличу тебе на вечірку, де будемо танцювати й сміятися до ночі."><div class="mq" aria-hidden="true"><span>Мені десять! Кличу тебе на вечірку, де будемо танцювати й сміятися до ночі.</span><span>Мені десять! Кличу тебе на вечірку, де будемо танцювати й сміятися до ночі.</span></div></div>
+<div class="hint" aria-hidden="true"><b>ГОРТАЙ ВНИЗ</b><i class="dot" style="width:7px;height:7px"></i><i class="dot" style="width:8px;height:8px;animation-delay:.2s"></i><i class="dot" style="width:10px;height:10px;animation-delay:.4s"></i></div>
+
+<section style="padding:0 20px 56px">
+  <div class="ticket rv">
+    <div style="padding:24px 22px 20px;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:Unbounded,sans-serif;font-weight:700;font-size:18px">EVA'S 10</span>
+        <span style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;letter-spacing:1.5px;background:var(--y);padding:6px 10px;border-radius:99px">PARTY PASS</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px">
+        <div><p class="lbl">ДАТА</p><p class="val">2 січня</p></div>
+        <div><p class="lbl">ДЕНЬ</p><p class="val">Субота</p></div>
+        <div><p class="lbl">ПОЧАТОК</p><p class="val">[ЧАС]</p></div>
+        <div><p class="lbl">МІСЦЕ</p><p class="val">«Оазис»</p></div>
+      </div>
+    </div>
+    <div style="position:relative;height:24px;display:flex;align-items:center">
+      <div class="notch" style="left:-12px"></div><div style="flex-grow:1;margin:0 20px;border-top:2px dashed #ccc"></div><div class="notch" style="right:-12px"></div>
+    </div>
+    <div style="padding:14px 22px 22px;display:flex;flex-direction:column;gap:10px">
+      <div style="height:52px;background:repeating-linear-gradient(90deg,#0A0A0A 0 3px,transparent 3px 5px,#0A0A0A 5px 6px,transparent 6px 9px,#0A0A0A 9px 13px,transparent 13px 15px)" aria-hidden="true"></div>
+      <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:#555"><span>VIP-ГІСТЬ ЄВИ</span><span>№ 0010</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rv" style="padding:0 24px 56px;display:flex;flex-direction:column;gap:18px">
+  <p class="mono">КОЛИ</p>
+  <p class="h2">Перша вечірка 2027-го</p>
+  <div class="cal">
+    <span class="wd">ПН</span><span class="wd">ВТ</span><span class="wd">СР</span><span class="wd">ЧТ</span><span class="wd">ПТ</span><span class="wd" style="color:var(--y);font-weight:600">СБ</span><span class="wd">НД</span>
+    <span style="color:#777">28</span><span style="color:#777">29</span><span style="color:#777">30</span><span style="color:#777">31</span><span>1</span>
+    <span class="stamp" style="font-weight:700;background:var(--y);color:#0A0A0A;border-radius:50%;width:44px;height:44px;justify-self:center">2</span>
+    <span>3</span>
+  </div>
+</section>
+
+<section style="padding:0 20px 56px">
+  <div class="card rv">
+    <p class="mono">ДЕ</p>
+    <p style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:30px;line-height:1.1">Ресторан «Оазис»</p>
+    <p style="margin:0;font-size:16px;line-height:1.5;color:var(--mut)">вул. Рибацька, 1б, Київ<br>Початок о [ЧАС]</p>
+    <a class="btn" style="margin-top:8px;background:var(--y);color:#0A0A0A" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9E%D0%B0%D0%B7%D0%B8%D1%81%2C+%D0%B2%D1%83%D0%BB.+%D0%A0%D0%B8%D0%B1%D0%B0%D1%86%D1%8C%D0%BA%D0%B0+1%D0%B1%2C+%D0%9A%D0%B8%D1%97%D0%B2" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Відкрити на мапі</a>
+  </div>
+</section>
+
+<section class="rv" style="padding:0 24px 56px;display:flex;flex-direction:column;gap:18px">
+  <p class="mono">ДРЕС-КОД</p>
+  <p class="h2">Одягайся в кольори вечірки</p>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center">
+    <div class="sw pop" style="--i:0"><i style="background:#fff"></i>білий</div>
+    <div class="sw pop" style="--i:1"><i style="background:#000;border:1px solid #444"></i>чорний</div>
+    <div class="sw pop" style="--i:2"><i style="background:#FFD60A"></i>жовтий</div>
+    <div class="sw pop" style="--i:3"><i style="background:repeating-linear-gradient(45deg,#3E5F8F 0 2px,#2F4C77 2px 4px)"></i>джинс</div>
+  </div>
+  <p style="margin:0;font-size:16px;line-height:1.5;color:var(--mut)">Хочу, щоб на фото ми всі були в одній гамі. Але найголовніше — щоб ти прийшов(ла).</p>
+</section>
+
+<section class="rv" style="padding:0 24px 40px;display:flex;flex-direction:column;gap:12px">
+  <p class="mono">ЩО БУДЕ</p>
+  <div>
+    <div class="step" style="--i:0;display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)"><span class="mono" style="font-weight:700;font-size:14px;letter-spacing:0;padding-top:3px">01</span><div><p style="margin:0;font-weight:600;font-size:18px">Зустріч</p><p style="margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--mut)">На вході кожен отримує ковпачок і попкорн, а поруч чекає фотозона.</p></div></div>
+    <div class="step" style="--i:1;display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)"><span class="mono" style="font-weight:700;font-size:14px;letter-spacing:0;padding-top:3px">02</span><div><p style="margin:0;font-weight:600;font-size:18px">Майстер-клас</p><p style="margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--mut)">Робимо свічку або фігурку і забираємо її додому в жовтому пакеті.</p></div></div>
+    <div class="step" style="--i:2;display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)"><span class="mono" style="font-weight:700;font-size:14px;letter-spacing:0;padding-top:3px">03</span><div><p style="margin:0;font-weight:600;font-size:18px">Треш-коктейль</p><p style="margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--mut)">Дві команди, колесо фортуни і секретний коктейль для тих, хто програє.</p></div></div>
+    <div class="step" style="--i:3;display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)"><span class="mono" style="font-weight:700;font-size:14px;letter-spacing:0;padding-top:3px">04</span><div><p style="margin:0;font-weight:600;font-size:18px">Торт</p><p style="margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--mut)">Виносимо з холодними фонтанами.</p></div></div>
+    <div class="step" style="--i:4;display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)"><span class="mono" style="font-weight:700;font-size:14px;letter-spacing:0;padding-top:3px">05</span><div><p style="margin:0;font-weight:600;font-size:18px">Диско банана паті</p><p style="margin:4px 0 0;font-size:15px;line-height:1.45;color:var(--mut)">Ведучий і діджей, фольговане шоу, кулі-гіганти, Just Dance і флешмоби під наші треки.</p></div></div>
+  </div>
+</section>
+
+<div class="band blue">НЕ ЗАПІЗНЮЙСЯ ✦ 02.01 ✦ НЕ ЗАПІЗНЮЙСЯ ✦ 02.01</div>
+
+<section style="padding:0 20px 56px">
+  <div class="rv" style="background:var(--y);color:#0A0A0A;border-radius:24px;padding:28px 18px;display:flex;flex-direction:column;gap:18px">
+    <p style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:22px;text-align:center">До вечірки залишилось</p>
+    <div class="cd" role="timer" aria-live="off">
+      <div><b id="cd-d">--</b><small>днів</small></div>
+      <div><b id="cd-h">--</b><small>год</small></div>
+      <div><b id="cd-m">--</b><small>хв</small></div>
+      <div><b id="cd-s">--</b><small>сек</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="rv" style="padding:0 24px 56px">
+  <img class="peek" data-depth="-0.14" src="img/cat.webp" alt="" width="70" height="112" style="right:-6px;top:-96px;transform:rotate(10deg)">
+  <form id="rsvp" style="display:flex;flex-direction:column;gap:16px" novalidate>
+    <p class="h2">Ти з нами?</p>
+    <p style="margin:0;font-size:16px;color:var(--mut)">Дай відповідь до [ДАТА], щоб ми все підготували.</p>
+    <div class="field"><label for="g-name">Ім'я та прізвище гостя</label><input id="g-name" name="name" autocomplete="name" maxlength="80" required></div>
+    <div class="field"><label for="g-contact">Телефон батьків (необов'язково)</label><input id="g-contact" name="contact" type="tel" autocomplete="tel" maxlength="40"></div>
+    <div class="ans">
+      <button type="submit" class="yes" data-a="yes" aria-pressed="false">Буду!</button>
+      <button type="submit" class="no" data-a="no" aria-pressed="false">Не зможу</button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</section>
+
+<section class="rv" style="padding:8px 24px 30px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+  <p class="mono">ОРГАНІЗАТОРИ</p>
+  <p style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:26px;line-height:1.15">Свято робить<br>ТОШО івент</p>
+  <div class="phwrap" id="phwrap">
+    <a class="phone" id="phone" href="https://www.instagram.com/tosho_event/" target="_blank" rel="noopener" aria-label="Instagram ТОШО івент">
+      <div class="slab" style="transform:translateZ(-5px);box-shadow:0 0 0 1px #6E7177"></div>
+      <div class="slab" style="transform:translateZ(-3.5px);background:#9DA0A6"></div>
+      <div class="slab" style="transform:translateZ(-2px);background:#B4B7BC"></div>
+      <div class="slab" style="transform:translateZ(-.5px);background:#C8CBD0"></div>
+      <div class="slab" style="transform:translateZ(1px);background:#B4B7BC"></div>
+      <div class="slab" style="transform:translateZ(2.5px);background:#9DA0A6"></div>
+      <div class="slab" style="transform:translateZ(4px);background:#8A8D93"></div>
+      <div class="face">
+        <i class="sbtn" style="left:-3px;top:104px;height:20px"></i><i class="sbtn" style="left:-3px;top:144px;height:40px"></i><i class="sbtn" style="left:-3px;top:194px;height:40px"></i>
+        <i class="sbtn" style="right:-3px;top:156px;height:64px"></i><i class="sbtn" style="right:-3px;top:300px;height:42px"></i>
+        <div class="screen">
+          <div class="isl"></div>
+          <div class="igh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>tosho_event</div>
+          <div class="feed"><img id="feed" src="img/insta.webp" alt="Профіль @tosho_event в Instagram" loading="lazy" width="236" height="539"></div>
+          <div class="glare"></div>
+        </div>
+      </div>
+    </a>
+    <div class="phshadow" id="phshadow"></div>
+  </div>
+  <a class="btn" href="https://www.instagram.com/tosho_event/" target="_blank" rel="noopener" style="border:2px solid var(--y);color:var(--y);padding:0 22px;height:48px;font-size:15px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@tosho_event</a>
+</section>
+
+<footer style="padding:32px 24px 0;border-top:1px solid #44464C">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <p style="margin:0;font-family:Unbounded,sans-serif;font-weight:700;font-size:24px;line-height:1.1">До зустрічі<br>на вечірці <span style="color:var(--y)">Єви</span>!</p>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#A0A0A0">02.01.27</span>
+  </div>
+  <div style="display:flex;justify-content:center;padding:40px 0 calc(90px + env(safe-area-inset-bottom))"><img src="img/logo.svg" alt="ТОШО івент" width="132" height="32"></div>
+</footer>
+
+</div>
+
+<button class="music" id="music" type="button" aria-label="Увімкнути музику" aria-pressed="false">
+  <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+<canvas id="cf" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  // Google Apps Script web app URL for RSVP (set after deploying the script)
+  const RSVP_URL = '';
+  // Party track file (empty = built-in synth loop)
+  const TRACK = 'audio/track.mp3';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+
+  /* hero scale */
+  const hero = $('#hero'), stage = $('#stage');
+  const fit = () => stage.style.setProperty('--k', hero.clientWidth / 390);
+  fit(); addEventListener('resize', fit);
+
+  /* start entrance once hero images are decoded (max 2.5s wait) */
+  const heroImgs = [...hero.querySelectorAll('img')];
+  const go = () => { if (!document.body.classList.contains('ready')) { document.body.classList.add('ready'); setTimeout(() => hero.classList.add('calm'), 9000); } };
+  Promise.race([
+    Promise.all(heroImgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+    new Promise(r => setTimeout(r, 2500))
+  ]).then(go);
+
+  /* pause hero loops off-screen */
+  new IntersectionObserver(([e]) => hero.classList.toggle('off', !e.isIntersecting), { threshold: 0 }).observe(hero);
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* scroll-linked: hero parallax, peeking stickers, 3D phone */
+  const layers = [...document.querySelectorAll('.layer[data-depth]')];
+  const peeks = [...document.querySelectorAll('.peek')];
+  const phone = $('#phone'), phwrap = $('#phwrap'), feed = $('#feed'), phs = $('#phshadow');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight, k = hero.clientWidth / 390;
+    if (y < hero.offsetHeight * 1.2) layers.forEach(l => { l.style.transform = `translate3d(0,${(y * +l.dataset.depth / k).toFixed(1)}px,0)`; });
+    peeks.forEach(p => { const r = p.parentElement.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh / 2); const base = p.style.transform.replace(/translate3d\([^)]*\)\s*/, ''); p.style.transform = `translate3d(0,${(c * +p.dataset.depth).toFixed(1)}px,0) ${base}`; });
+    const r = phwrap.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.9 + r.height * 0.15)));
+    phone.style.setProperty('--ry', (-26 + 44 * t).toFixed(2) + 'deg');
+    phone.style.setProperty('--rx', (10 - 6 * t).toFixed(2) + 'deg');
+    phs.style.setProperty('--sx', (16 - 30 * t).toFixed(1) + 'px');
+    const ft = Math.min(1, Math.max(0, (t - 0.25) / 0.6));
+    feed.style.setProperty('--fy', (-89 * ft).toFixed(1) + 'px');
+  };
+  let lastY = scrollY, hideT = null; const mbtn = document.getElementById('music');
+  const onScroll = () => {
+    const y = scrollY;
+    if (y > lastY + 4) { mbtn.classList.add('hid'); clearTimeout(hideT); hideT = setTimeout(() => mbtn.classList.remove('hid'), 900); }
+    else if (y < lastY - 4) mbtn.classList.remove('hid');
+    lastY = y;
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+  };
+  if (!reduce) { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); frame(); }
+
+  /* countdown: text-only updates */
+  const target = new Date('2027-01-02T00:00:00+02:00').getTime();
+  const els = ['d', 'h', 'm', 's'].map(x => $('#cd-' + x));
+  const p2 = (n) => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = Math.max(0, target - Date.now());
+    const v = [Math.floor(d / 864e5), Math.floor(d % 864e5 / 36e5), Math.floor(d % 36e5 / 6e4), Math.floor(d % 6e4 / 1e3)];
+    v.forEach((n, i) => { const s = p2(n); if (els[i].textContent !== s) els[i].textContent = s; });
+  };
+  tick(); setInterval(tick, 1000);
+
+  /* RSVP */
+  const form = $('#rsvp'), msg = $('#msg');
+  let done = false;
+  try { const prev = localStorage.getItem('eva10-rsvp'); if (prev) { done = true; msg.textContent = prev === 'yes' ? 'Ти вже в списку гостей. До зустрічі 2 січня!' : 'Ми отримали твою відповідь. Дякуємо!'; } } catch (e) {}
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const a = ev.submitter ? ev.submitter.dataset.a : 'yes';
+    const nameEl = $('#g-name'), contactEl = $('#g-contact');
+    const name = nameEl.value.trim();
+    if (!name) { msg.style.color = '#FF8A8A'; msg.textContent = 'Напиши, будь ласка, ім\'я гостя.'; nameEl.focus(); return; }
+    msg.style.color = '';
+    form.querySelectorAll('.ans button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.a === a)); b.disabled = true; });
+    msg.textContent = 'Надсилаємо…';
+    let ok = true;
+    if (RSVP_URL) {
+      try { await fetch(RSVP_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ name, contact: contactEl.value.trim(), answer: a }) }); }
+      catch (e) { ok = false; }
+    }
+    form.querySelectorAll('.ans button').forEach(b => b.disabled = false);
+    if (!ok) { msg.style.color = '#FF8A8A'; msg.textContent = 'Не вдалося надіслати. Перевір інтернет і спробуй ще раз.'; return; }
+    try { localStorage.setItem('eva10-rsvp', a); } catch (e) {}
+    msg.style.color = a === 'yes' ? 'var(--y)' : '';
+    msg.textContent = a === 'yes' ? 'Ти в списку гостей! До зустрічі 2 січня.' : 'Шкода. Дякуємо, що відповів(ла)!';
+    if (a === 'yes') confetti();
+  });
+
+  /* confetti */
+  function confetti() {
+    if (reduce) return;
+    const c = $('#cf'), x = c.getContext('2d'); const dpr = Math.min(2, devicePixelRatio || 1);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.scale(dpr, dpr);
+    const cols = ['#FFD60A', '#FFFFFF', '#0A0A0A', '#3D5AFE', '#FFE566'];
+    const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight * 0.62, vx: (Math.random() - .5) * 14, vy: -Math.random() * 15 - 6, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.random() * cols.length | 0] }));
+    const t0 = performance.now();
+    const step = (t) => {
+      x.clearRect(0, 0, innerWidth, innerHeight);
+      ps.forEach(p => { p.vy += .42; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); });
+      if (t - t0 < 3200) requestAnimationFrame(step); else x.clearRect(0, 0, innerWidth, innerHeight);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* music: original synth disco loop, starts only on tap */
+  const mb = $('#music'); let ac = null, timer = null, nextT = 0, stepI = 0, master = null;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  let noiseBuf = null;
+  const env = (g, t, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dec); };
+  const kick = (t) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(48, t + .11); env(g, t, .95, .28); o.connect(g).connect(master); o.start(t); o.stop(t + .3); };
+  const noise = (t, type, freq, vol, dec) => { const s = ac.createBufferSource(); s.buffer = noiseBuf; const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; const g = ac.createGain(); env(g, t, vol, dec); s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + dec + .02); };
+  const tone = (t, m, type, vol, dec, cut) => { const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = type; o.frequency.value = mtof(m); f.type = 'lowpass'; f.frequency.setValueAtTime(cut, t); f.frequency.exponentialRampToValueAtTime(Math.max(200, cut / 4), t + dec); env(g, t, vol, dec); o.connect(f).connect(g).connect(master); o.start(t); o.stop(t + dec + .02); };
+  // original progression C – G – Am – F, one chord per bar
+  const chords = [[60, 64, 67], [59, 62, 67], [57, 60, 64], [57, 60, 65]];
+  const roots = [36, 43, 45, 41];
+  // original lead, 8 eighths per bar (0 = rest)
+  const lead = [[72, 0, 76, 79, 76, 0, 74, 72], [74, 0, 71, 74, 79, 0, 77, 74], [76, 0, 72, 76, 81, 0, 79, 76], [77, 76, 74, 72, 74, 0, 72, 0]];
+  const sched = () => {
+    const spb = 60 / 124 / 4;
+    while (nextT < ac.currentTime + .12) {
+      const s = stepI % 16, bar = Math.floor(stepI / 16) % 4, loop = Math.floor(stepI / 64);
+      if (s % 4 === 0) kick(nextT);
+      if (s === 4 || s === 12) noise(nextT, 'bandpass', 1600, .38, .16);
+      noise(nextT, 'highpass', 8000, s % 2 ? .04 : .07, .04);
+      if (s % 4 === 2) noise(nextT, 'highpass', 6500, .12, .14);
+      if (s % 2 === 0) tone(nextT, roots[bar] + (s % 4 === 2 ? 12 : 0), 'square', .14, .16, 700);
+      if (s % 4 === 2) chords[bar].forEach(n => tone(nextT, n, 'sawtooth', .05, .18, 2600));
+      if (loop >= 1 && s % 2 === 0) { const n = lead[bar][s / 2]; if (n) tone(nextT, n, 'square', .09, .22, 3400); }
+      nextT += spb; stepI++;
+    }
+  };
+  let audio = null, fadeT = null;
+  const fadeTo = (v, done) => { clearInterval(fadeT); fadeT = setInterval(() => { const d = v - audio.volume; if (Math.abs(d) < .05) { audio.volume = v; clearInterval(fadeT); if (done) done(); } else audio.volume = Math.min(1, Math.max(0, audio.volume + Math.sign(d) * .05)); }, 50); };
+  const setBtn = (on) => { mb.classList.toggle('on', on); mb.setAttribute('aria-pressed', String(on)); mb.setAttribute('aria-label', on ? 'Вимкнути музику' : 'Увімкнути музику'); };
+  if (TRACK) mb.addEventListener('click', () => {
+    if (!audio) { audio = new Audio(TRACK); audio.loop = true; audio.preload = 'auto'; audio.volume = 0; }
+    if (audio.paused) { audio.play().then(() => { setBtn(true); fadeTo(.85); }).catch(() => setBtn(false)); }
+    else { setBtn(false); fadeTo(0, () => audio.pause()); }
+  });
+  if (!TRACK) mb.addEventListener('click', () => {
+    if (!ac) {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = .45; master.connect(ac.destination);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate * .3, ac.sampleRate); const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    const on = !mb.classList.contains('on');
+    mb.classList.toggle('on', on); mb.setAttribute('aria-pressed', String(on)); mb.setAttribute('aria-label', on ? 'Вимкнути музику' : 'Увімкнути музику');
+    if (on) { ac.resume(); nextT = ac.currentTime + .05; stepI = 0; timer = setInterval(sched, 25); }
+    else { clearInterval(timer); ac.suspend(); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && mb.classList.contains('on')) mb.click(); });
+})();
+</script>
+</body>
+</html>
