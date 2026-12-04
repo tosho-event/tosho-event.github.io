@@ -59,8 +59,7 @@ section{position:relative}
 .hero.off .idle{animation-play-state:paused}
 
 /* BAND */
-.band{position:relative;z-index:6;margin:-40px -60px 22px;background:var(--y);color:#0A0A0A;transform:rotate(-4deg) translateX(-110%);padding:14px 0;white-space:nowrap;font-family:Unbounded,sans-serif;font-weight:900;font-size:20px;letter-spacing:1px;overflow:hidden}
-.ready .band{animation:bandIn .8s cubic-bezier(.2,.8,.2,1) 2s both}
+.band{position:relative;z-index:6;margin:-40px -60px 22px;background:var(--y);color:#0A0A0A;transform:rotate(-4deg);padding:14px 0;white-space:nowrap;font-family:Unbounded,sans-serif;font-weight:900;font-size:20px;letter-spacing:1px;overflow:hidden}
 @keyframes bandIn{from{transform:rotate(-4deg) translateX(-110%)}to{transform:rotate(-4deg)}}
 .mq{display:inline-flex;animation:mq 20s linear infinite}
 .mq span{padding-right:48px}
@@ -152,17 +151,17 @@ section{position:relative}
 
 <header class="hero" id="hero" aria-label="Єва серед кульок 10">
 <div class="stage" id="stage">
-  <img class="layer enter" src="img/logo.svg" alt="ТОШО івент" style="left:20px;top:20px;width:132px;height:32px;z-index:6;--d:.2s" data-depth="0">
-  <div class="layer" data-depth="0.38" style="left:29px;top:122px"><div class="enter up" style="--d:0s"><div class="idle flo" style="transform-origin:50% 100%"><img src="img/balloon-1.webp" alt="" width="154" height="390"></div></div></div>
-  <div class="layer" data-depth="0.32" style="left:137px;top:150px"><div class="enter up" style="--d:.15s"><div class="idle flo2" style="transform-origin:50% 100%"><img src="img/balloon-0.webp" alt="" width="225" height="390"></div></div></div>
-  <div class="layer" data-depth="0.14" style="left:44px;top:286px;z-index:2"><div class="enter" style="--d:.5s"><div class="idle evaI" style="position:relative">
+  <img data-anchor="left" data-x="20" class="layer enter" src="img/logo.svg" alt="ТОШО івент" style="left:20px;top:20px;width:132px;height:32px;z-index:6;--d:.2s" data-depth="0">
+  <div data-anchor="center" data-x="29" class="layer" data-depth="0.38" style="left:29px;top:122px"><div class="enter up" style="--d:0s"><div class="idle flo" style="transform-origin:50% 100%"><img src="img/balloon-1.webp" alt="" width="154" height="390"></div></div></div>
+  <div data-anchor="center" data-x="137" class="layer" data-depth="0.32" style="left:137px;top:150px"><div class="enter up" style="--d:.15s"><div class="idle flo2" style="transform-origin:50% 100%"><img src="img/balloon-0.webp" alt="" width="225" height="390"></div></div></div>
+  <div data-anchor="center" data-x="44" class="layer" data-depth="0.14" style="left:44px;top:286px;z-index:2"><div class="enter" style="--d:.5s"><div class="idle evaI" style="position:relative">
     <img src="img/eva.webp?v=2" alt="Єва" width="303" height="540">
     <img src="img/hat.webp" alt="" width="60" height="97" style="position:absolute;left:97px;top:-44px;transform:rotate(-14deg)">
   </div></div></div>
-  <div class="layer" data-depth="-0.12" style="left:286px;top:14px;z-index:3"><div class="enter" style="--d:1s"><div class="idle swR" style="transform-origin:50% 100%"><img src="img/cat.webp" alt="" width="88" height="141"></div></div></div>
-  <div class="layer" data-depth="-0.16" style="left:-16px;top:430px;z-index:4"><div class="enter" style="--d:1.3s"><div class="idle swL" style="transform-origin:0% 80%"><img src="img/glass.webp" alt="" width="150" height="132" style="transform:scaleX(-1)"></div></div></div>
-  <div class="layer" data-depth="-0.2" style="left:226px;top:560px;z-index:5"><div class="enter" style="--d:1.45s"><div class="idle beat"><img src="img/djcat.webp" alt="" width="170" height="131"></div></div></div>
-  <div class="layer" data-depth="-0.24" style="left:-10px;top:612px;z-index:5"><div class="enter" style="--d:1.6s"><div class="idle swL" style="transform-origin:50% 100%"><img src="img/cake.webp" alt="" width="172" height="176"></div></div></div>
+  <div data-anchor="right" data-x="286" class="layer" data-depth="-0.12" style="left:286px;top:14px;z-index:3"><div class="enter" style="--d:1s"><div class="idle swR" style="transform-origin:50% 100%"><img src="img/cat.webp" alt="" width="88" height="141"></div></div></div>
+  <div data-anchor="left" data-x="-16" class="layer" data-depth="-0.16" style="left:-16px;top:430px;z-index:4"><div class="enter" style="--d:1.3s"><div class="idle swL" style="transform-origin:0% 80%"><img src="img/glass.webp" alt="" width="150" height="132" style="transform:scaleX(-1)"></div></div></div>
+  <div data-anchor="right" data-x="226" class="layer" data-depth="-0.2" style="left:226px;top:560px;z-index:5"><div class="enter" style="--d:1.45s"><div class="idle beat"><img src="img/djcat.webp" alt="" width="170" height="131"></div></div></div>
+  <div data-anchor="left" data-x="-10" class="layer" data-depth="-0.24" style="left:-10px;top:612px;z-index:5"><div class="enter" style="--d:1.6s"><div class="idle swL" style="transform-origin:50% 100%"><img src="img/cake.webp" alt="" width="172" height="176"></div></div></div>
 </div>
 </header>
 
@@ -327,7 +326,10 @@ section{position:relative}
     const avail = Math.max(480, window.innerHeight - 112);
     K = Math.min(W / 390, avail / 790);
     hero.classList.add('fitted'); hero.style.height = (790 * K).toFixed(1) + 'px';
-    stage.style.setProperty('--k', K); stage.style.setProperty('--sx0', ((W - 390 * K) / 2).toFixed(1) + 'px');
+    // stage spans the full screen width; edge stickers stick to the screen edges, the centre group stays centred
+    const SW = W / K, dx = SW - 390;
+    stage.style.width = SW.toFixed(1) + 'px'; stage.style.setProperty('--k', K); stage.style.setProperty('--sx0', '0px');
+    stage.querySelectorAll('[data-anchor]').forEach(el => { const x = +el.dataset.x; el.style.left = (el.dataset.anchor === 'right' ? x + dx : el.dataset.anchor === 'center' ? x + dx / 2 : x).toFixed(1) + 'px'; });
   };
   fit(); addEventListener('resize', fit);
 
