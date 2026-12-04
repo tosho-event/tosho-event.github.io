@@ -65,7 +65,9 @@ section{position:relative}
 .mq{display:inline-flex;animation:mq 20s linear infinite}
 .mq span{padding-right:48px}
 @keyframes mq{to{transform:translateX(-50%)}}
-.band.blue{background:var(--b);color:#fff;transform:rotate(3deg);font-weight:700;font-size:17px;padding:12px 0;margin:0 -60px 50px;text-align:center}
+.band.blue{background:var(--b);color:#fff;transform:rotate(3deg);font-weight:700;font-size:17px;padding:12px 0;margin:0 -60px 50px}
+.ready .band.blue{animation:none}
+.band.blue .mq{animation-direction:reverse;animation-duration:16s}
 .hint{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:52px}
 .hint b{font-size:12px;letter-spacing:2px;color:#B0B0B0}
 .dot{border-radius:50%;background:var(--y);animation:dt 1.2s infinite}
@@ -233,7 +235,7 @@ section{position:relative}
   </div>
 </section>
 
-<div class="band blue">НЕ ЗАПІЗНЮЙСЯ ✦ 02.01 ✦ НЕ ЗАПІЗНЮЙСЯ ✦ 02.01</div>
+<div class="band blue" aria-label="Не запізнюйся: 02.01 о 15:00"><div class="mq" aria-hidden="true"><span>НЕ ЗАПІЗНЮЙСЯ 02.01 О 15:00 НЕ ЗАПІЗНЮЙСЯ 02.01 О 15:00 </span><span>НЕ ЗАПІЗНЮЙСЯ 02.01 О 15:00 НЕ ЗАПІЗНЮЙСЯ 02.01 О 15:00 </span></div></div>
 
 <section style="padding:0 20px 56px">
   <div class="rv" style="background:var(--y);color:#0A0A0A;border-radius:24px;padding:28px 18px;display:flex;flex-direction:column;gap:18px">
@@ -251,7 +253,7 @@ section{position:relative}
   <img class="peek" data-depth="-0.14" src="img/cat.webp" alt="" width="70" height="112" style="right:-6px;top:-96px;transform:rotate(10deg)">
   <form id="rsvp" style="display:flex;flex-direction:column;gap:16px" novalidate>
     <p class="h2">Ти з нами?</p>
-    <p style="margin:0;font-size:16px;color:var(--mut)">Дай відповідь до [ДАТА], щоб ми все підготували.</p>
+    <p style="margin:0;font-size:16px;color:var(--mut)">Дай відповідь, щоб ми все підготували.</p>
     <div class="field"><label for="g-name">Ім'я та прізвище гостя</label><input id="g-name" name="name" autocomplete="name" maxlength="80" required></div>
     <div class="field"><label for="g-contact">Телефон батьків (необов'язково)</label><input id="g-contact" name="contact" type="tel" autocomplete="tel" maxlength="40"></div>
     <div class="ans">
