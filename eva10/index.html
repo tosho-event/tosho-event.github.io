@@ -36,7 +36,8 @@ section{position:relative}
 
 /* HERO */
 .hero{position:relative;width:100%;aspect-ratio:390/790;overflow:hidden}
-.stage{position:absolute;left:0;top:0;width:390px;height:790px;transform-origin:0 0;transform:scale(var(--k,1))}
+.hero.fitted{aspect-ratio:auto}
+.stage{position:absolute;left:var(--sx0,0px);top:0;width:390px;height:790px;transform-origin:0 0;transform:scale(var(--k,1))}
 .layer{position:absolute;will-change:transform}
 .enter{opacity:0}
 .ready .enter{animation:in .75s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:var(--d,0s)}
@@ -154,7 +155,7 @@ section{position:relative}
   <div class="layer" data-depth="0.32" style="left:137px;top:150px"><div class="enter up" style="--d:.15s"><div class="idle flo2" style="transform-origin:50% 100%"><img src="img/balloon-0.webp" alt="" width="225" height="390"></div></div></div>
   <div class="layer" data-depth="0.14" style="left:44px;top:286px;z-index:2"><div class="enter" style="--d:.5s"><div class="idle evaI" style="position:relative">
     <img src="img/eva.webp?v=2" alt="Єва" width="303" height="540">
-    <img src="img/hat.webp" alt="" width="60" height="97" style="position:absolute;left:105px;top:-44px;transform:rotate(-14deg)">
+    <img src="img/hat.webp" alt="" width="60" height="97" style="position:absolute;left:97px;top:-44px;transform:rotate(-14deg)">
   </div></div></div>
   <div class="layer" data-depth="-0.12" style="left:286px;top:14px;z-index:3"><div class="enter" style="--d:1s"><div class="idle swR" style="transform-origin:50% 100%"><img src="img/cat.webp" alt="" width="88" height="141"></div></div></div>
   <div class="layer" data-depth="-0.16" style="left:-16px;top:430px;z-index:4"><div class="enter" style="--d:1.3s"><div class="idle swL" style="transform-origin:0% 80%"><img src="img/glass.webp" alt="" width="150" height="132" style="transform:scaleX(-1)"></div></div></div>
@@ -319,7 +320,15 @@ section{position:relative}
 
   /* hero scale */
   const hero = $('#hero'), stage = $('#stage');
-  const fit = () => stage.style.setProperty('--k', hero.clientWidth / 390);
+  // scale the 390x790 collage to fit width AND the phone's first screen (band + scroll hint must show)
+  let K = 1, lastW = 0;
+  const fit = () => {
+    const W = hero.clientWidth; if (W === lastW) return; lastW = W;
+    const avail = Math.max(480, window.innerHeight - 112);
+    K = Math.min(W / 390, avail / 790);
+    hero.classList.add('fitted'); hero.style.height = (790 * K).toFixed(1) + 'px';
+    stage.style.setProperty('--k', K); stage.style.setProperty('--sx0', ((W - 390 * K) / 2).toFixed(1) + 'px');
+  };
   fit(); addEventListener('resize', fit);
 
   /* start entrance once hero images are decoded (max 2.5s wait) */
@@ -344,7 +353,7 @@ section{position:relative}
   let ticking = false;
   const frame = () => {
     ticking = false;
-    const y = scrollY, vh = innerHeight, k = hero.clientWidth / 390;
+    const y = scrollY, vh = innerHeight, k = K;
     if (y < hero.offsetHeight * 1.2) layers.forEach(l => { l.style.transform = `translate3d(0,${(y * +l.dataset.depth / k).toFixed(1)}px,0)`; });
     peeks.forEach(p => { const r = p.parentElement.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh / 2); const base = p.style.transform.replace(/translate3d\([^)]*\)\s*/, ''); p.style.transform = `translate3d(0,${(c * +p.dataset.depth).toFixed(1)}px,0) ${base}`; });
     const r = phwrap.getBoundingClientRect();
