@@ -473,6 +473,17 @@ section{position:relative}
     if (on) { ac.resume(); nextT = ac.currentTime + .05; stepI = 0; timer = setInterval(sched, 25); }
     else { clearInterval(timer); ac.suspend(); }
   });
+  // start music on the first tap anywhere (browsers allow sound only after a user gesture)
+  let autoArmed = true;
+  const autoStart = (e) => {
+    if (!autoArmed) return;
+    const t = e.target && e.target.closest ? e.target : null;
+    if (t && t.closest('#music')) { autoArmed = false; return; }   // the button handles itself
+    if (t && t.closest('input,textarea,select')) return;           // let them type first
+    autoArmed = false;
+    if (!mb.classList.contains('on')) mb.click();
+  };
+  ['click', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, autoStart, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => { if (document.hidden && mb.classList.contains('on')) mb.click(); });
 })();
 </script>
