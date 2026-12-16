@@ -311,7 +311,7 @@ section{position:relative}
 <script>
 (() => {
   // Google Apps Script web app URL for RSVP (set after deploying the script)
-  const RSVP_URL = '';
+  const RSVP_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfbl1zXrIxhDvlIvgWzmeTHP27KgNSYyLES4VoU-3sd7_0Ikw/formResponse';
   // Party track file (empty = built-in synth loop)
   const TRACK = 'audio/track.mp3';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -390,7 +390,11 @@ section{position:relative}
   /* RSVP */
   const form = $('#rsvp'), msg = $('#msg');
   let done = false;
-  try { const prev = localStorage.getItem('eva10-rsvp'); if (prev) { done = true; msg.textContent = prev === 'yes' ? 'Ти вже в списку гостей. До зустрічі 2 січня!' : 'Ми отримали твою відповідь. Дякуємо!'; } } catch (e) {}
+  try {
+    const prev = localStorage.getItem('eva10-rsvp'), sent = localStorage.getItem('eva10-sent');
+    if (prev && sent) { done = true; msg.textContent = prev === 'yes' ? 'Ти вже в списку гостей. До зустрічі 2 січня!' : 'Ми отримали твою відповідь. Дякуємо!'; }
+    else if (prev && RSVP_URL) { msg.style.color = '#FF8A8A'; msg.textContent = 'Твоя відповідь до нас не дійшла через збій. Напиши ім\'я і натисни ще раз, будь ласка.'; }
+  } catch (e) {}
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const a = ev.submitter ? ev.submitter.dataset.a : 'yes';
@@ -402,12 +406,12 @@ section{position:relative}
     msg.textContent = 'Надсилаємо…';
     let ok = true;
     if (RSVP_URL) {
-      try { await fetch(RSVP_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ name, contact: contactEl.value.trim(), answer: a }) }); }
+      try { await fetch(RSVP_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ 'entry.817686784': name, 'entry.1570396603': a === 'yes' ? 'Буде' : 'Не зможе', 'entry.1141048405': contactEl.value.trim() }) }); }
       catch (e) { ok = false; }
     }
     form.querySelectorAll('.ans button').forEach(b => b.disabled = false);
     if (!ok) { msg.style.color = '#FF8A8A'; msg.textContent = 'Не вдалося надіслати. Перевір інтернет і спробуй ще раз.'; return; }
-    try { localStorage.setItem('eva10-rsvp', a); } catch (e) {}
+    try { localStorage.setItem('eva10-rsvp', a); if (RSVP_URL) localStorage.setItem('eva10-sent', '1'); } catch (e) {}
     msg.style.color = a === 'yes' ? 'var(--y)' : '';
     msg.textContent = a === 'yes' ? 'Ти в списку гостей! До зустрічі 2 січня.' : 'Шкода. Дякуємо, що відповів(ла)!';
     if (a === 'yes') confetti();
