@@ -378,7 +378,7 @@ section{position:relative}
   let done = false;
   try {
     const prev = localStorage.getItem('nastia15-rsvp'), sent = localStorage.getItem('nastia15-sent');
-    if (prev && sent) { done = true; msg.textContent = prev === 'yes' ? 'Ти вже в списку гостей. До зустрічі 2 січня!' : 'Ми отримали твою відповідь. Дякуємо!'; }
+    if (prev && sent) { done = true; msg.textContent = prev === 'yes' ? 'Ти вже в списку гостей. До зустрічі 10 січня!' : 'Ми отримали твою відповідь. Дякуємо!'; }
     else if (prev && RSVP_URL) { msg.style.color = '#FF8A8A'; msg.textContent = 'Твоя відповідь до нас не дійшла через збій. Напиши ім\'я і натисни ще раз, будь ласка.'; }
   } catch (e) {}
   form.addEventListener('submit', async (ev) => {
@@ -399,7 +399,7 @@ section{position:relative}
     if (!ok) { msg.style.color = '#FF8A8A'; msg.textContent = 'Не вдалося надіслати. Перевір інтернет і спробуй ще раз.'; return; }
     try { localStorage.setItem('nastia15-rsvp', a); if (RSVP_URL) localStorage.setItem('nastia15-sent', '1'); } catch (e) {}
     msg.style.color = a === 'yes' ? 'var(--y)' : '';
-    msg.textContent = a === 'yes' ? 'Ти в списку гостей! До зустрічі 2 січня.' : 'Шкода. Дякуємо, що відповів(ла)!';
+    msg.textContent = a === 'yes' ? 'Ти в списку гостей! До зустрічі 10 січня.' : 'Шкода. Дякуємо, що відповів(ла)!';
     if (a === 'yes') confetti();
   });
 
